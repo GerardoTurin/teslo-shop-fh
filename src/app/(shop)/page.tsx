@@ -8,7 +8,7 @@ const products = initialData.products;
 
 export default function Home() {
   return (
-    <div>
+    <>
       <Title 
         title="Vienvenido al Shop"
         subtitle="Find the best products here"
@@ -16,6 +16,6 @@ export default function Home() {
       />
 
       <ProductGrid products={products} />
-    </div>
+    </>
   );
 }

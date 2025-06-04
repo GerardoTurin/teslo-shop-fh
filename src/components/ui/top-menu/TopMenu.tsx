@@ -30,7 +30,7 @@ const TopMenu = () => {
                 <Link href="/category/women" className="m-2 p-2 rounded-md transition-all hover:bg-gray-200">
                     Mujeres
                 </Link>
-                <Link href="/category/kids" className="m-2 p-2 rounded-md transition-all hover:bg-gray-200">
+                <Link href="/category/kid" className="m-2 p-2 rounded-md transition-all hover:bg-gray-200">
                     Niños
                 </Link>
             </div>

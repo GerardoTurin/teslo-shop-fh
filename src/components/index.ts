@@ -1,3 +1,7 @@
+export { default as QuantitySelector } from './product/quantity-selector/QuantitySelector';
+export { default as SizeSelector } from './product/size-selector/SizeSelector';
+export { default as ProductMobileSlidesShow } from './product/slidesshow/ProductMobileSlidesShow';
+export { default as ProductSlidesShow } from './product/slidesshow/ProductSlidesShow';
 export { default as ProductGrid } from './products/product-grid/ProductGrid';
 export { default as ProductGridItem } from './products/product-grid/ProductGridItem';
 export { default as PageNotFound } from './ui/not-found/PageNotFound';
