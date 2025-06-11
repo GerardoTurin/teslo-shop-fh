@@ -4,6 +4,7 @@ export { default as ProductMobileSlidesShow } from './product/slidesshow/Product
 export { default as ProductSlidesShow } from './product/slidesshow/ProductSlidesShow';
 export { default as ProductGrid } from './products/product-grid/ProductGrid';
 export { default as ProductGridItem } from './products/product-grid/ProductGridItem';
+export { default as Footer } from './ui/footer/Footer';
 export { default as PageNotFound } from './ui/not-found/PageNotFound';
 export { default as Sidebar } from './ui/sidebar/Sidebar';
 export { default as Title } from './ui/title/Title';
