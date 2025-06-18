@@ -1,12 +1,37 @@
+export const revalidate = 60; // Revalidate en 60 segundos
+
+
+import { getPaginatedProductsWithImages } from "@/actions";
+import { Pagination } from "@/components";
 import ProductGrid from "@/components/products/product-grid/ProductGrid";
 import Title from "@/components/ui/title/Title";
-import { initialData } from "@/seed/seed";
-
-const products = initialData.products;
+import { redirect } from "next/navigation";
 
 
 
-export default function Home() {
+
+interface Props {
+  searchParams: {
+    page?: string;
+  }
+}
+
+
+export default async function Home({ searchParams }: Props) {
+  
+  const resSearchParams = await searchParams;
+  const page = resSearchParams?.page ? parseInt(resSearchParams.page) : 1;
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { products, currentPage, totalPages } = await getPaginatedProductsWithImages({page});
+
+
+
+  if (!products || products.length === 0) {
+    redirect('/');
+  }
+
+
   return (
     <>
       <Title 
@@ -16,6 +41,10 @@ export default function Home() {
       />
 
       <ProductGrid products={products} />
+      
+      <Pagination 
+        totalPages={totalPages} 
+      />
     </>
   );
 }
