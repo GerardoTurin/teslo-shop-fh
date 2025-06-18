@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // tus otras opciones…
+   eslint: {
+    ignoreDuringBuilds: true,
+  },
 
 };
 

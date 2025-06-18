@@ -11,9 +11,7 @@ import { redirect } from "next/navigation";
 
 
 interface Props {
-  searchParams: {
-    page?: string;
-  }
+  searchParams: Promise<{ page?: string }>;
 }
 
 

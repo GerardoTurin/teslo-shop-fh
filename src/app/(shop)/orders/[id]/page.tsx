@@ -14,18 +14,16 @@ const productInCart = [
 
 
 interface Props {
-    params: {
-        id: string;
-    }
+    params: Promise<{ id: string }>;
 }
 
 
 
 
 
-export default function OrderPage({ params }: Props) {
+export default async function OrderPage({ params }: Props) {
 
-    const { id } = params;
+    const { id } = await params;
 
     // Todo: Verificar usuario y orden
 
