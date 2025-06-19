@@ -2,6 +2,7 @@ export { default as QuantitySelector } from './product/quantity-selector/Quantit
 export { default as SizeSelector } from './product/size-selector/SizeSelector';
 export { default as ProductMobileSlidesShow } from './product/slidesshow/ProductMobileSlidesShow';
 export { default as ProductSlidesShow } from './product/slidesshow/ProductSlidesShow';
+export { default as StockLabel } from './product/stock-label/StockLabel';
 export { default as ProductGrid } from './products/product-grid/ProductGrid';
 export { default as ProductGridItem } from './products/product-grid/ProductGridItem';
 export { default as Footer } from './ui/footer/Footer';

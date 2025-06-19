@@ -6,7 +6,10 @@ import { geistMono, geistSans } from "@/config/fonts";
 
 
 export const metadata: Metadata = {
-  title: "Teslo-shop",
+  title: {
+    default: "Home | Teslo-shop",
+    template: "%s | Teslo-shop",
+  },
   description: "Tienda de Teslo",
 };
 
