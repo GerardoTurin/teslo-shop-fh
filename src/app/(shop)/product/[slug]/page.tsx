@@ -7,18 +7,12 @@ import { getProductBySlug } from "@/actions";
 import { ProductMobileSlidesShow, ProductSlidesShow, QuantitySelector, SizeSelector, StockLabel } from "@/components";
 import { titleFonts } from "@/config/fonts";
 import { notFound } from "next/navigation";
+import AddToCart from './ui/AddToCart';
 
 interface Props {
     params: Promise<{ slug: string }>;
 }
 
-
-
-
-/* type Props = {
-    params: Promise<{ slug: string }>
-    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
-} */
 
 export async function generateMetadata(
     { params }: Props,
@@ -91,23 +85,7 @@ export default async function ProductPage({ params }: Props) {
 
 
 
-                {/* Selector Talla */}
-                <SizeSelector
-                    selectedSize={product.sizes[1]} // Assuming the first size is selected by default
-                    availableSizes={product.sizes}
-                />
-
-                {/* Selector Cantidad */}
-                <QuantitySelector
-                    quantity={1} // Assuming 1 is the default selected quantity
-                />
-
-
-
-                {/* Boton */}
-                <button className="btn-primary my-5">
-                    Agregar al carrito
-                </button>
+                <AddToCart product={product}/>
 
 
                 {/* Descripcion */}
