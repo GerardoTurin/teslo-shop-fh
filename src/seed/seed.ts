@@ -1,3 +1,7 @@
+import bcrypt from "bcryptjs";
+
+
+
 interface SeedProduct {
     description: string;
     images: string[];
@@ -11,10 +15,32 @@ interface SeedProduct {
     gender: 'men'|'women'|'kid'|'unisex'
 }
 
+
+
+
+
+interface SeedUser {
+    name: string;
+    email: string;
+    password: string;
+    role: 'admin'|'user';
+}
+
+
+
+
+
+
+
+
+
+
+
 type ValidSizes = 'XS'|'S'|'M'|'L'|'XL'|'XXL'|'XXXL';
 type ValidTypes = 'shirts'|'pants'|'hoodies'|'hats';
 
 interface SeedData {
+    users: SeedUser[];
     categories: string[];
     products: SeedProduct[],
 }
@@ -23,6 +49,20 @@ interface SeedData {
 
 
 export const initialData: SeedData = {
+    users: [
+        {
+            name: 'Gera Turin',
+            email: 'gera@gmail.com',
+            password: bcrypt.hashSync('123456', 10),  // Encriptar la contraseña
+            role: 'admin'
+        },
+        {
+            name: 'Gonza Turin',
+            email: 'gonzalo@gmail.com',
+            password: bcrypt.hashSync('123456', 10),  // Encriptar la contraseña
+            role: 'user'
+        },
+    ],
     categories: ['Shirts', 'Pants', 'Hoodies', 'Hats'],
     products: [
         {

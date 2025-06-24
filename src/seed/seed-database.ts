@@ -7,12 +7,18 @@ async function main() {
 
     //await Promise.all([
     //1 - Borrar Registros
+    await prisma.user.deleteMany();
     await prisma.productImage.deleteMany();
     await prisma.product.deleteMany();
     await prisma.category.deleteMany();
     //]);
 
-    const { categories, products } = initialData;
+    const { categories, products, users } = initialData;
+
+    //1 - Crear Usuarios
+    await prisma.user.createMany({
+        data: users
+    });
 
 
     //2 - Crear Categorias

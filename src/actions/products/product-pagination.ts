@@ -1,4 +1,4 @@
-'user-server';
+"use server";
 
 import { Gender } from "@/generated/prisma";
 import prisma from "@/lib/prisma";
