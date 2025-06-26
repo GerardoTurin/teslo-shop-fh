@@ -5,6 +5,7 @@ export { default as ProductSlidesShow } from './product/slidesshow/ProductSlides
 export { default as StockLabel } from './product/stock-label/StockLabel';
 export { default as ProductGrid } from './products/product-grid/ProductGrid';
 export { default as ProductGridItem } from './products/product-grid/ProductGridItem';
+export { default as Provider } from './provider/Provider';
 export { default as Footer } from './ui/footer/Footer';
 export { default as PageNotFound } from './ui/not-found/PageNotFound';
 export { default as Pagination } from './ui/pagination/Pagination';

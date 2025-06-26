@@ -1,8 +1,16 @@
+import { auth } from "@/auth.config";
+import { redirect } from "next/navigation";
 
 
-export default function ShopLayout({ children }: {
+export default async function ShopLayout({ children }: {
     children: React.ReactNode;
 }) {
+
+    const session = await auth();
+    if (session?.user) {
+        redirect("/"); // Redirect to home if user is authenticated
+    }
+
     return (
         <main className="flex justify-center">
             <div className="w-full sm:w-[350px] px-10">

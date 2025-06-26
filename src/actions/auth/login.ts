@@ -1,6 +1,7 @@
 "use server";
 
 import { signIn } from '@/auth.config';
+// import { sleep } from '@/utils';
 //import { AuthError } from 'next-auth';
 
 
@@ -9,21 +10,23 @@ export async function authenticate(
     formData: FormData,
 ) {
     try {
-        console.log("FormData Recibido:", Object.fromEntries(formData.entries()));
-        await signIn('credentials', formData);
+
+        //console.log("FormData Recibido:", Object.fromEntries(formData.entries()));
+        await signIn('credentials', {
+            ...Object.fromEntries(formData.entries()),
+            redirect: false, // Evita redirección automática
+        });
+
+
+        return "Success"; // Retorna un mensaje de éxito si la autenticación es exitosa
 
     } catch (error) {
-        /* if (error instanceof AuthError) {
-            switch (error.type) {
-                case 'CredentialsSignin':
-                    return 'Invalid credentials.';
-                default:
-                    return 'Something went wrong.';
-            }
-        } */
+        
+        // si el error es una instancia de AuthError, se muestra el mensaje de error
+        if (error instanceof Error) {
+            return "CredentialsSignin";
+        }
 
-        return 'CredentialsSignin';
-
-        //throw error;
+        return "UnknownError"; // Retorna un mensaje de error desconocido si ocurre un error
     }
 }
