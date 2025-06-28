@@ -13,7 +13,7 @@ const LoginForm = () => {
 
 	const router = useRouter();
 	const [authStatus, formAction, isPending] = useActionState(authenticate, undefined);
-	console.log("Estado del formulario:", { authStatus, formAction, isPending });
+	//console.log("Estado del formulario:", { authStatus, formAction, isPending });
 
 
 
@@ -21,9 +21,10 @@ const LoginForm = () => {
 	useEffect(() => {
 		if (authStatus === 'Success') {
 			router.replace('/');
+			//window.location.replace('/');	// Redirige a la página de inicio, haciendo un refresh completo de la página
 		}
 
-	}, [authStatus, router]);
+	}, [authStatus]);	// eslint-disable-line react-hooks/exhaustive-deps
 
 
 

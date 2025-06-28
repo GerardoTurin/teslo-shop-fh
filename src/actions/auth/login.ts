@@ -30,3 +30,34 @@ export async function authenticate(
         return "UnknownError"; // Retorna un mensaje de error desconocido si ocurre un error
     }
 }
+
+
+
+
+
+export async function loginUser(
+    email: string,
+    password: string,
+) {
+    try {
+
+        await signIn('credentials', {
+            email,
+            password,
+            redirect: false, // Evita redirección automática
+        });
+
+
+        return {
+            success: true,
+            message: "Login Exitoso",
+        };
+
+    } catch (error) {
+        console.error(error);
+        return {
+            success: false,
+            message: "Error al iniciar sesión. Por favor, verifica tus credenciales.",
+        };
+    }
+}

@@ -7,15 +7,21 @@ import clsx from "clsx";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { IoCloseOutline, IoLogInOutline, IoLogOutOutline, IoPeopleOutline, IoPersonOutline, IoSearchOutline, IoShirtOutline, IoTicketOutline } from "react-icons/io5";
+import { useEffect } from "react";
 
 const Sidebar = () => {
 
     const isSideMenuOpen = useUiStore(state => state.isSideMenuOpen);
     const closeSideMenu = useUiStore(state => state.closeSideMenu);
 
-    const { data: session } = useSession()
+    const { data: session, update } = useSession()
 
     const isAuthenticated = !!session?.user; // !!: convierte en booleano y  retorna true si hay un usuario autenticado
+    const isAdminRole = (session?.user.role === 'admin'); // Verifica si el usuario es admin
+
+    useEffect(() => {
+        update()
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <div>
@@ -64,34 +70,40 @@ const Sidebar = () => {
 
 
                 {/* Menu */}
-                <Link
-                    href="/profile"
-                    onClick={closeSideMenu}
-                    className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
-                    <IoPersonOutline size={30} />
-                    <span className=" ml-3 text-xl font-semibold">Perfil</span>
-                </Link>
-
-                <Link
-                    href="/"
-                    className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
-                    <IoTicketOutline size={30} />
-                    <span className=" ml-3 text-xl font-semibold">Ordenes</span>
-                </Link>
-
-
-
                 {
                     isAuthenticated && (
-                        <button
-                            className="flex items-center w-full mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200"
-                            onClick={() => logout()}
-                        >
-                            <IoLogOutOutline size={30} />
-                            <span className=" ml-3 text-xl font-semibold">Salir</span>
-                        </button>
+                        <>
+                            <Link
+                                href="/profile"
+                                onClick={closeSideMenu}
+                                className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
+                                <IoPersonOutline size={30} />
+                                <span className=" ml-3 text-xl font-semibold">Perfil</span>
+                            </Link>
+
+                            <Link
+                                href="/"
+                                className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
+                                <IoTicketOutline size={30} />
+                                <span className=" ml-3 text-xl font-semibold">Ordenes</span>
+                            </Link>
+
+                            <button
+                                className="flex items-center w-full mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200"
+                                onClick={() => logout()}
+                            >
+                                <IoLogOutOutline size={30} />
+                                <span className=" ml-3 text-xl font-semibold">Salir</span>
+                            </button>
+                        </>
                     )
                 }
+
+
+                {/* {
+                    isAuthenticated && (
+                    )
+                } */}
 
 
 
@@ -109,30 +121,36 @@ const Sidebar = () => {
                 }
 
 
-                {/* Line Separator */}
-                <div className="w-full h-px border-t border-gray-200 my-10" />
 
 
-                <Link
-                    href="/"
-                    className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
-                    <IoShirtOutline size={30} />
-                    <span className=" ml-3 text-xl font-semibold">Productos</span>
-                </Link>
+                {
+                    isAdminRole && (
+                        <>
+                            {/* Line Separator */}
+                            <div className="w-full h-px border-t border-gray-200 my-10" />
+                            <Link
+                                href="/"
+                                className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
+                                <IoShirtOutline size={30} />
+                                <span className=" ml-3 text-xl font-semibold">Productos</span>
+                            </Link>
 
-                <Link
-                    href="/"
-                    className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
-                    <IoTicketOutline size={30} />
-                    <span className=" ml-3 text-xl font-semibold">Ordenes</span>
-                </Link>
+                            <Link
+                                href="/"
+                                className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
+                                <IoTicketOutline size={30} />
+                                <span className=" ml-3 text-xl font-semibold">Ordenes</span>
+                            </Link>
 
-                <Link
-                    href="/"
-                    className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
-                    <IoPeopleOutline size={30} />
-                    <span className=" ml-3 text-xl font-semibold">Usuarios</span>
-                </Link>
+                            <Link
+                                href="/"
+                                className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
+                                <IoPeopleOutline size={30} />
+                                <span className=" ml-3 text-xl font-semibold">Usuarios</span>
+                            </Link>
+                        </>
+                    )
+                }
             </nav>
 
         </div>
