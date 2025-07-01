@@ -1,5 +1,6 @@
 import prisma from '../lib/prisma';
 import { initialData } from './seed';
+import { countries } from './seed-countries';
 
 
 
@@ -7,7 +8,10 @@ async function main() {
 
     //await Promise.all([
     //1 - Borrar Registros
+    await prisma.userAddress.deleteMany();
     await prisma.user.deleteMany();
+    await prisma.country.deleteMany();
+
     await prisma.productImage.deleteMany();
     await prisma.product.deleteMany();
     await prisma.category.deleteMany();
@@ -18,6 +22,12 @@ async function main() {
     //1 - Crear Usuarios
     await prisma.user.createMany({
         data: users
+    });
+
+
+    // Crear paises
+    await prisma.country.createMany({
+        data: countries
     });
 
 
