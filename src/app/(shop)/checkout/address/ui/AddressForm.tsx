@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -68,8 +69,9 @@ const AddressForm = ({ countries, userStoreAddress = {} }: Props) => {
 
 
     const onSubmit = async (data: FormInputs) => {        
-        setAddress(data)
         const { rememberAddress, ...rest } = data;
+
+        setAddress(rest)
 
 
         if ( rememberAddress ) {

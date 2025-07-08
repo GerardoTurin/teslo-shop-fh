@@ -38,3 +38,7 @@
 ## Ejecutar seed de Prisma
 
 ```npm run seed```
+
+## Limpiar Local Storage
+
+```npm run clean:localStorage```

@@ -70,6 +70,7 @@ model Product {
   ProductImage ProductImage[] // Relación con las imágenes del producto
 
   @@index([gender])
+  OrderItem OrderItem[]
 }
 
 
@@ -99,6 +100,8 @@ model User {
   // Relaciones
 
   address UserAddress?
+
+  Order Order[]
 }
 
 
@@ -110,6 +113,8 @@ model Country {
   name      String
 
   UserAddress UserAddress[]
+
+  OrderAddress OrderAddress[]
 }
 
 
@@ -132,4 +137,67 @@ model UserAddress {
 
   user      User @relation(fields: [userId], references: [id])
   userId    String @unique
+}
+
+
+
+
+
+
+
+// Orden de de compras
+model Order {
+  id        String   @id @default(uuid())
+  subTotal  Float @default(0)
+  tax       Float @default(0)
+  total     Float
+  itemsInOrder Int @default(0)
+  isPaid    Boolean  @default(false)
+  paidAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relaciones
+  user      User @relation(fields: [userId], references: [id])
+  userId    String
+
+  OrderItem OrderItem[]
+  OrderAddress OrderAddress?
+}
+
+
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  quantity  Int @default(1)
+  price     Float @default(0)
+  size      Size
+
+  // Relaciones
+  order     Order @relation(fields: [orderId], references: [id])
+  orderId   String
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+}
+
+
+
+model OrderAddress {
+  id        String @id @default(uuid())
+  firstName String
+  lastName  String
+  address   String
+  address2  String?
+  postalCode String
+  city      String
+  phone     String
+
+  // Relaciones
+  country   Country @relation(fields: [countryId], references: [id])
+  countryId String
+
+  order     Order @relation(fields: [orderId], references: [id])
+  orderId   String @unique
 }

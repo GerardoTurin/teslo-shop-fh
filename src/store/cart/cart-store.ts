@@ -18,6 +18,8 @@ interface State {
     updateProductQuantity: ( product: CartProduct, quantity: number ) => void;
     removeProduct: ( product: CartProduct ) => void;
 
+    clearCart: () => void;
+
 }
 
 
@@ -105,9 +107,11 @@ export const useCartStore = create<State>()(
 
                 // Actualiza el estado del carrito con los productos filtrados
                 set({ cart: updatedCartProducts });
+            },
+            clearCart: () => {
+                set({ cart: [] }); // Limpia el carrito estableciendo un array vacío
             }
-        })
-        ,
+        }),
         {
             name: "shopping-cart", // Nombre del almacenamiento persistente
         }
