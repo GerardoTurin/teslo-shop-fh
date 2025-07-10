@@ -164,6 +164,8 @@ model Order {
 
   OrderItem OrderItem[]
   OrderAddress OrderAddress?
+
+  transactionId String? @unique // ID de la transacción de pago, si aplica.
 }
 
 

@@ -1,5 +1,5 @@
 import { getOrderById } from "@/actions/order/get-order-by-id";
-import { Title } from "@/components";
+import { PayPalButton, Title } from "@/components";
 import { currencyFormat } from "@/utils";
 import clsx from "clsx";
 import Image from "next/image";
@@ -162,25 +162,10 @@ export default async function OrderPageById({ params }: Props) {
 
 
                         <div className="mt-5 mb-2 w-full">
-                            <div className={
-                                clsx(
-                                    "flex items-center rounded-lg py-2 px-3.5 text-sm font-bold text-white mb-5",
-                                    {
-                                        "bg-red-500": !resp?.order?.isPaid,
-                                        "bg-green-700": resp?.order?.isPaid
-                                    }
-                                )
-                            }>
-                                <IoCardOutline size={30} />
-                                {/* <span className="mx-2">Pendiente de Pago</span> */}
-                                <span className="mx-2">
-                                    {
-                                        resp?.order?.isPaid
-                                            ? "Pagado"
-                                            : "Pendiente de Pago"
-                                    }
-                                </span>
-                            </div>
+                            <PayPalButton 
+                                orderId={resp?.order?.id ?? ''}
+                                amount={resp?.order?.total ?? 0}
+                            />
                         </div>
 
                     </div>
