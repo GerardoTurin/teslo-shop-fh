@@ -13,8 +13,6 @@ export const setTransactionId = async ( orderId: string , transactionId: string 
             where: { id: orderId },
             data: {
                 transactionId: transactionId,
-                isPaid: true,
-                paidAt: new Date()
             }
         });
 

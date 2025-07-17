@@ -4,7 +4,7 @@
 
 import clsx from "clsx";
 import { useForm, SubmitHandler } from "react-hook-form"
-import { Address, Country } from "@/interfaces";
+import { AddressP, Country } from "@/interfaces";
 import { useAddressStore } from "@/store";
 import { useEffect } from "react";
 import { deleteUserAddress, setUserAddress } from "@/actions";
@@ -29,7 +29,7 @@ type FormInputs = {
 
 interface Props {
     countries: Country[];
-    userStoreAddress?: Partial<Address>;
+    userStoreAddress?: Partial<AddressP>;
 }
 
 

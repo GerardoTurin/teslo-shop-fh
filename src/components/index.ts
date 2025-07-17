@@ -1,3 +1,4 @@
+export { default as OrderStatus } from './orders/OrderStatus';
 export { default as PayPalButton } from './paypal/PayPalButton';
 export { default as QuantitySelector } from './product/quantity-selector/QuantitySelector';
 export { default as SizeSelector } from './product/size-selector/SizeSelector';

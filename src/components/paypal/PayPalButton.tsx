@@ -1,6 +1,6 @@
 "use client";
 
-import { setTransactionId } from "@/actions";
+import { paypalCheckPayment, setTransactionId } from "@/actions";
 import { PayPalButtons, PayPalButtonsComponentProps, usePayPalScriptReducer } from "@paypal/react-paypal-js";
 
 
@@ -11,13 +11,10 @@ interface Props {
 }
 
 
-
-
 const PayPalButton = ({ amount, orderId }: Props) => {
     const [{ isPending }] = usePayPalScriptReducer();
 
     const roundedAmount = Math.round(amount * 100) / 100;   // Redondea a dos decimales.
-
 
     if (isPending) {
         return (
@@ -27,12 +24,11 @@ const PayPalButton = ({ amount, orderId }: Props) => {
         )
     }
 
-
-
     const createOrder: PayPalButtonsComponentProps["createOrder"] = async ( data, actions ) => {
         try {
             const transactionId = await actions.order.create({
                 purchase_units: [{
+                    invoice_id: orderId,
                     amount: {
                         value: roundedAmount.toString(),
                         currency_code: "USD"
@@ -43,13 +39,10 @@ const PayPalButton = ({ amount, orderId }: Props) => {
 
 
             const resp = await setTransactionId(orderId, transactionId);
-
             if (!resp.success) {
                 throw new Error('Error al colocar la orden');
             }
 
-
-            console.log({transactionId});
             return transactionId; // Retorna el ID de la transacción para completar el pago
 
         } catch (error) {
@@ -60,12 +53,20 @@ const PayPalButton = ({ amount, orderId }: Props) => {
 
 
 
+    const onApprove: PayPalButtonsComponentProps["onApprove"] = async (data, actions) => {
+        const details = await actions.order?.capture();
+        if (!details?.id) return;
+
+        await paypalCheckPayment(details.id);
+    }
+
+
 
     return (
         <PayPalButtons
             style={{ layout: "horizontal" }}
             createOrder={createOrder}
-            //onApprove={ }
+            onApprove={ onApprove }
         />
     )
 }

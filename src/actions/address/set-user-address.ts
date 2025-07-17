@@ -1,12 +1,12 @@
 "use server";
 
-import { Address } from "@/interfaces";
+import { AddressP } from "@/interfaces";
 import prisma from "@/lib/prisma";
 
 
 
 
-export const setUserAddress = async (address: Address, userId: string) => {
+export const setUserAddress = async (address: AddressP, userId: string) => {
 
     try {
         const saveAddress = await createOrReplaceAddress(address, userId);
@@ -32,7 +32,7 @@ export const setUserAddress = async (address: Address, userId: string) => {
 
 
 
-const createOrReplaceAddress = async (address: Address, userId: string) => {
+const createOrReplaceAddress = async (address: AddressP, userId: string) => {
 
     try {
 

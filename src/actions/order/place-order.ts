@@ -2,7 +2,7 @@
 "use server";
 
 import { auth } from "@/auth.config";
-import type { Address, Size } from "@/interfaces";
+import type { AddressP, Size } from "@/interfaces";
 import prisma from "@/lib/prisma";
 
 
@@ -15,7 +15,7 @@ interface ProductToOrder {
 
 
 
-export const placeOrder = async (productIds: ProductToOrder[], address: Address) => {
+export const placeOrder = async (productIds: ProductToOrder[], address: AddressP) => {
 
 
     const session = await auth();

@@ -1,10 +1,8 @@
 import { getOrderById } from "@/actions/order/get-order-by-id";
-import { PayPalButton, Title } from "@/components";
+import { OrderStatus, PayPalButton, Title } from "@/components";
 import { currencyFormat } from "@/utils";
-import clsx from "clsx";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { IoCardOutline } from "react-icons/io5";
 
 
 
@@ -41,25 +39,7 @@ export default async function OrderPageById({ params }: Props) {
                     {/* Carrito */}
                     <div className="flex flex-col gap-5">
 
-                        <div className={
-                            clsx(
-                                "flex items-center rounded-lg py-2 px-3.5 text-sm font-bold text-white mb-5",
-                                {
-                                    //"bg-red-500": false,
-                                    "bg-red-500": !resp?.order?.isPaid,
-                                    "bg-green-700": resp?.order?.isPaid
-                                }
-                            )
-                        }>
-                            <IoCardOutline size={30} />
-                            <span className="mx-2">
-                                {
-                                    resp?.order?.isPaid
-                                        ? "Pagado"
-                                        : "Pendiente de Pago"
-                                }
-                            </span>
-                        </div>
+                        <OrderStatus isPaid={resp?.order?.isPaid ?? false} />
 
                         {/* Items */}
                         {
@@ -159,13 +139,17 @@ export default async function OrderPageById({ params }: Props) {
                             </span>
                         </div>
 
-
-
                         <div className="mt-5 mb-2 w-full">
-                            <PayPalButton 
-                                orderId={resp?.order?.id ?? ''}
-                                amount={resp?.order?.total ?? 0}
-                            />
+                            {
+                                resp?.order?.isPaid 
+                                ? ( <OrderStatus isPaid={resp?.order?.isPaid ?? false} /> ) 
+                                : (
+                                    <PayPalButton
+                                        orderId={resp?.order?.id ?? ''}
+                                        amount={resp?.order?.total ?? 0}
+                                    />
+                                )
+                            }
                         </div>
 
                     </div>
