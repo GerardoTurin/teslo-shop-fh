@@ -119,14 +119,15 @@ const Sidebar = () => {
                             {/* Line Separator */}
                             <div className="w-full h-px border-t border-gray-200 my-10" />
                             <Link
-                                href="/"
+                                href="/admin/products"
+                                onClick={closeSideMenu}
                                 className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
                                 <IoShirtOutline size={30} />
                                 <span className=" ml-3 text-xl font-semibold">Productos</span>
                             </Link>
 
                             <Link
-                                href="/orders"
+                                href="/admin/orders"
                                 onClick={closeSideMenu}
                                 className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
                                 <IoTicketOutline size={30} />
@@ -134,7 +135,8 @@ const Sidebar = () => {
                             </Link>
 
                             <Link
-                                href="/"
+                                href="/admin/users"
+                                onClick={closeSideMenu}
                                 className="flex items-center mt-10 p-2 hover:bg-gray-100 rounded transition-all duration-200">
                                 <IoPeopleOutline size={30} />
                                 <span className=" ml-3 text-xl font-semibold">Usuarios</span>
